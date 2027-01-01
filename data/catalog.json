@@ -12,14 +12,10 @@
       "descriptionAr": "حمّل أي فيديو أو صوت من أي رابط، وبعدين شغّله جوّه التطبيق نفسه. مشغل موسيقى كامل، ومشغل فيديو، ومكتبة منظّمة لكل اللي حمّلته.",
       "icon": "loadly-mark-onpage-512.png",
       "iconCard": "loadly-card-512.png",
-      "iconTransparent": "loadly-mark-transparent-512.png",
       "categories": [
-        "أدوات",
-        "فيديو",
-        "موسيقى"
+        "التطبيقات"
       ],
       "status": "live",
-      "platform": "android",
       "order": 1,
       "currentVersionName": "2.13.2",
       "currentVersionCode": 70,
