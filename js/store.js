@@ -247,7 +247,7 @@
     root.innerHTML =
       '<section class="hero"><h1>' + esc(brand().taglineAr || 'كل تطبيقاتنا في مكان واحد') + '</h1>' +
       '<p>تطبيقات ' + esc(brand().ownerAr || '') + '، صفحة لكل تطبيق، وكل إصدار بتاريخه. التحميل مباشر من غير متجر.</p></section>' +
-      (featured.length
+      (featured.length && featured.length < all.length
         ? '<section class="row-sec"><div class="list-head"><h2>أحدث التطبيقات</h2></div>' +
           '<div class="hrow">' + featured.map(card).join('') + '</div></section>'
         : '') +
@@ -330,7 +330,7 @@
       (app.descriptionAr ? '<section class="block"><h2>عن التطبيق</h2><p class="desc">' + esc(app.descriptionAr) + '</p></section>' : '') +
       shots +
       '<section class="block" id="ratings"><h2>التقييمات</h2><div id="ratingsBox">' + ratingsShell(app) + '</div></section>' +
-      '<section class="block"><h2>سجل الإصدارات</h2>' + releaseRows(app) + '</section>' +
+      ((app.releases && app.releases.length) ? '<section class="block"><h2>سجل الإصدارات</h2>' + releaseRows(app) + '</section>' : '') +
       install;
 
     mountRatings(app);
