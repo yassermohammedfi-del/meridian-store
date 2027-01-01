@@ -1,0 +1,77 @@
+// ===========================================================================
+// UNTESTED — غير مُختبَرة وغير مُطبَّقة في أي مكان.
+// مفيش أي مشروع اتطبقت عليه، ومحدش شغّلها ولا مرة.
+// اقراها قبل ما تنشرها، وجرّبها على مشروع تجريبي قبل مشروع شغال.
+// مشروع Loadly الحالي مش داخل في الحساب: القواعد دي لمشروع المتجر.
+// ===========================================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ---------- helpers ---------- */
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function adminPath() {
+      return /databases/$(database)/documents/admins/$(request.auth.token.email);
+    }
+    function isAdmin() {
+      return signedIn() && exists(adminPath());
+    }
+    function role() {
+      return get(adminPath()).data.role;
+    }
+    function isOwner() {
+      return isAdmin() && role() == 'owner';
+    }
+    function isEditor() {
+      return isAdmin() && (role() == 'editor' || role() == 'owner');
+    }
+
+    /* ---------- الكتالوج: قراءة للجميع، كتابة للفريق ---------- */
+    match /apps/{appId} {
+      allow read: if true;
+      allow create, update: if isEditor();
+      allow delete: if isOwner();
+
+      /* ملاحظات الإصدارات: العربي اللي اللوحة بتضيفه لإصدار موجود على GitHub.
+         الإصدارات نفسها مش هنا: بتيجي من GitHub Releases في الـAction. */
+      match /release_notes/{tag} {
+        allow read: if isAdmin();
+        allow write: if isEditor();
+      }
+
+      /* تحكم كل تطبيق: قفل، أقل إصدار، رسالة، بانر */
+      match /config/{docId} {
+        allow read: if true;
+        allow write: if isEditor();
+      }
+    }
+
+    /* ---------- مسار Loadly القديم: الشكل زي ما هو بالحرف ---------- */
+    /* تطبيق Loadly بيقرا من config/global، فالمسار ده مايتغيّرش ومحدش يمسحه */
+    match /config/global {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+
+    /* ---------- الفريق ---------- */
+    match /admins/{email} {
+      allow read: if isAdmin();
+      allow create, update, delete: if isOwner();
+    }
+
+    /* ---------- سجل التغييرات: يتكتب، مايتعدّلش، مايتمسحش ---------- */
+    match /config_history/{docId} {
+      allow read: if isAdmin();
+      allow create: if isEditor();
+      allow update, delete: if false;
+    }
+
+    /* ---------- الباقي مقفول ---------- */
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

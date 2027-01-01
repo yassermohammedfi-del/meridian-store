@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FDF5E8">
+<title>المتجر</title>
+<meta name="description" content="كل تطبيقاتنا في مكان واحد: صفحة لكل تطبيق، تحميل مباشر، وسجل إصدارات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/store.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark" id="brandMark">؟</div>
+    <div>
+      <div class="t" id="brandName"></div>
+      <div class="s" id="brandOwner"></div>
+    </div>
+    <nav><a href="index.html">التطبيقات</a></nav>
+  </header>
+
+  <main id="root"></main>
+
+  <footer class="foot">
+    <span id="footBrand"></span>
+    <a id="footMail" href="#">تواصل</a>
+  </footer>
+</div>
+
+<script src="brand.js"></script>
+<script>
+  (function () {
+    var b = window.BRAND || {};
+    document.title = (b.nameAr || 'المتجر') + ' — ' + (b.taglineAr || '');
+    document.getElementById('brandMark').textContent = (b.nameAr || '؟').slice(0, 1);
+    document.getElementById('brandName').textContent = b.nameAr || '';
+    document.getElementById('brandOwner').textContent = b.ownerAr ? 'تطبيقات ' + b.ownerAr : '';
+    document.getElementById('footBrand').textContent = (b.nameAr || '') + ' · ' + (b.ownerAr || '');
+    var m = document.getElementById('footMail');
+    if (b.supportEmail) m.href = 'mailto:' + b.supportEmail; else m.hidden = true;
+  })();
+</script>
+<script src="js/store.js"></script>
+<script>Store.boot('home');</script>
+</body>
+</html>
