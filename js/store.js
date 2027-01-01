@@ -211,15 +211,15 @@
     if (!all.length) { box.innerHTML = ''; return; }
 
     var head = '<div class="list-head"><h2>' +
-      (state.category ? esc(state.category) : (norm(state.query) ? 'نتايج البحث' : (all.length === 1 ? 'التطبيقات' : 'كل التطبيقات'))) +
-      '</h2><span class="dim">' + (rows.length === 1 ? 'تطبيق واحد' : rows.length + ' تطبيق') + '</span></div>';
+      (state.category ? esc(state.category) : (norm(state.query) ? 'نتايج البحث' : 'كل التطبيقات')) +
+      '</h2><span class="dim">' + rows.length + ' تطبيق</span></div>';
 
     var chipRow = chips.length
       ? '<div class="chips">' +
         '<button class="chip' + (state.category ? '' : ' on') + '" data-cat="">الكل</button>' +
         chips.map(function (c) {
           return '<button class="chip' + (state.category === c.name ? ' on' : '') + '" data-cat="' + esc(c.name) + '">' +
-            esc(c.name) + (all.length > 1 ? ' <span class="dim">' + c.count + '</span>' : '') + '</button>';
+            esc(c.name) + ' <span class="dim">' + c.count + '</span></button>';
         }).join('') + '</div>'
       : '';
 
@@ -292,25 +292,10 @@
     }
     document.title = (app.nameAr || app.nameEn) + ' — ' + (brand().nameAr || '');
     var canDownload = app.status === 'live' && app.downloadUrl && !app.fileMissing;
-    var shotList = (app.screenshots || []).map(function (s) {
-      return typeof s === 'string' ? { src: s } : s;
-    }).filter(function (s) { return s && s.src; });
-    var shots = shotList.length
-      ? '<section class="block shots-block"><h2>صور من التطبيق</h2>' +
-        '<div class="shots" aria-label="صور من التطبيق">' +
-        shotList.map(function (s, i) {
-          return '<img src="' + esc(s.src) + '" alt="' + esc(s.alt || '') + '"' +
-            (s.w && s.h ? ' width="' + esc(s.w) + '" height="' + esc(s.h) + '"' : '') +
-            (i === 0 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"') +
-            ' decoding="async">';
-        }).join('') +
-        '</div>' +
-        (shotList.length > 1
-          ? '<div class="shot-dots">' + shotList.map(function (_, i) {
-              return '<span class="dot' + (i === 0 ? ' on' : '') + '"></span>';
-            }).join('') + '</div>'
-          : '') +
-        '</section>'
+    var shots = (app.screenshots || []).length
+      ? '<section class="block"><h2>صور من التطبيق</h2><div class="shots">' +
+        app.screenshots.map(function (s) { return '<img src="' + esc(s) + '" alt="" loading="lazy">'; }).join('') +
+        '</div></section>'
       : '';
     var install = app.platform === 'android' && canDownload
       ? '<section class="block"><h2>التثبيت</h2><p class="desc">نزّل الملف، افتحه من الإشعار أو من مجلد التنزيلات، ولو ظهرت رسالة حظر فعّل «السماح من هذا المصدر» وارجع اضغط تثبيت.</p></section>'
@@ -344,97 +329,113 @@
       '</div>' +
       (app.descriptionAr ? '<section class="block"><h2>عن التطبيق</h2><p class="desc">' + esc(app.descriptionAr) + '</p></section>' : '') +
       shots +
-      '<section class="block" id="ratings"><h2>التقييمات</h2><div id="ratingsBox">' + ratingsShell(app) + '</div></section>' +
+      '<section class="block" id="ratings"><h2>التقييمات</h2><div id="ratingsBox">' + ratingsShell() + '</div></section>' +
       ((app.releases && app.releases.length) ? '<section class="block"><h2>سجل الإصدارات</h2>' + releaseRows(app) + '</section>' : '') +
       install;
 
-    mountShots(root);
     mountRatings(app);
   }
 
-  /* ---------- معرض الصور ---------- */
-  function mountShots(root) {
-    var track = root.querySelector('.shots');
-    if (!track) return;
-    var dots = root.querySelector('.shot-dots');
-    var imgs = [].slice.call(track.querySelectorAll('img'));
-    if (!dots || imgs.length < 2) return;
-    var spans = [].slice.call(dots.children);
-    var active = -1;
-    function paint(i) {
-      if (i === active) return;
-      active = i;
-      spans.forEach(function (d, k) { d.className = 'dot' + (k === i ? ' on' : ''); });
-    }
-    function measure() {
-      var box = track.getBoundingClientRect();
-      var mid = box.left + box.width / 2;
-      var best = 0, bestD = Infinity;
-      imgs.forEach(function (im, i) {
-        var r = im.getBoundingClientRect();
-        var d = Math.abs((r.left + r.width / 2) - mid);
-        if (d < bestD) { bestD = d; best = i; }
-      });
-      paint(best);
-    }
-    var queued = false;
-    track.addEventListener('scroll', function () {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(function () { queued = false; measure(); });
-    }, { passive: true });
-    window.addEventListener('resize', measure);
-    measure();
-  }
-
   /* ---------- التقييمات ---------- */
+  /* التقييم بيتكتب في فايربيز بجلسة مجهولة: مفيش تسجيل دخول، ومفيش إيميل،
+     وكل متصفح له تقييم واحد بيعدّله وقت ما يحب. القواعد على السيرفر هي اللي
+     بترفض الروابط والكلام الطويل، مش الصفحة. */
   function fb() { return brand().firebase || {}; }
   function configured() { return !!(fb().projectId && fb().apiKey); }
 
-  function ratingsShell(app) {
+  var REVIEW_MAX = 300;
+  var NAME_MAX = 24;
+  var LINK_RE = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|info|xyz|link|ly|me|io|co|app|shop|site|online|tv|to)\b)/i;
+  function hasLink(s) { return LINK_RE.test(String(s || '')); }
+
+  function ratingsShell() {
     if (!configured()) {
-      return '<div class="notice">' +
-        '<b>لسه مفيش تقييمات للتطبيق ده.</b> أول ما حد يقيّمه هتظهر هنا.' +
-        '</div>';
+      return '<div class="notice"><b>التقييمات لسه مش متاحة.</b> ' +
+        'التطبيق شغال عادي وزرار التحميل زي ما هو.</div>';
     }
     return '<p class="status wait" id="rateLoading">بيحمّل التقييمات…</p>';
+  }
+
+  function within(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error('timeout')); }, ms);
+      promise.then(function (v) { clearTimeout(t); resolve(v); },
+                   function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
+  function reasonOf(err) {
+    var s = String((err && (err.code || err.message)) || '');
+    if (s.indexOf('timeout') >= 0) return 'السيرفر ماردّش في الوقت.';
+    if (s.indexOf('unavailable') >= 0) return 'مفيش اتصال بالسيرفر.';
+    if (s.indexOf('resource-exhausted') >= 0) return 'التقييمات وصلت حدّها النهارده، وهترجع بكرة.';
+    if (s.indexOf('permission-denied') >= 0) return 'السيرفر رفض العملية.';
+    if (s.indexOf('unauthenticated') >= 0) return 'مش قادر أفتح جلسة للتقييم.';
+    if (s.indexOf('app-check') >= 0 || s.indexOf('failed-precondition') >= 0) return 'التحقق من المتصفح فشل.';
+    return s || 'حاجة مش معروفة';
+  }
+
+  function offlineNotice(why, retry) {
+    return '<div class="notice"><b>التقييمات مش متاحة دلوقتي.</b> ' +
+      'التطبيق وصفحته شغالين عادي، وده مش بيأثر على التحميل. ' +
+      (why ? '<span class="dim">(' + esc(why) + ')</span> ' : '') +
+      (retry ? '<button class="btn ghost" id="rateRetry" type="button">جرّب تاني</button>' : '') +
+      '</div>';
   }
 
   async function mountRatings(app) {
     if (!configured()) return;
     var box = document.getElementById('ratingsBox');
     if (!box) return;
+
     var mods;
     try {
-      mods = await Promise.all([
+      mods = await within(Promise.all([
         import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'),
         import('https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js'),
         import('https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js')
-      ]);
+      ]), 12000);
     } catch (e) {
-      box.innerHTML = '<div class="notice">التقييمات مش قادرة تحمّل مكتبة فايربيز. اتأكد من الشبكة.</div>';
+      box.innerHTML = offlineNotice('مكتبة التقييمات مش راضية تحمّل.', true);
       return;
     }
     var appMod = mods[0], fs = mods[1], authMod = mods[2];
-    var app, db, auth;
+    var fbApp, db, auth;
     try {
-      app = appMod.initializeApp(fb());
-      db = fs.getFirestore(app);
-      auth = authMod.getAuth(app);
+      fbApp = appMod.initializeApp(fb());
+      db = fs.getFirestore(fbApp);
+      auth = authMod.getAuth(fbApp);
     } catch (e) {
-      box.innerHTML = '<div class="notice">التقييمات مش قادرة تتصل بفايربيز: ' + esc(e.message || e) + '</div>';
+      box.innerHTML = offlineNotice(reasonOf(e), true);
       return;
+    }
+
+    /* App Check: توكن بيقول للسيرفر إن الطلب جاي من متصفح حقيقي على الدومين ده.
+       لو الحماية مفعّلة والتوكن مش بيتولد، القراءة هتفضل شغالة والكتابة بس هي اللي تترفض. */
+    if (brand().appCheckSiteKey) {
+      try {
+        var acMod = await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js');
+        acMod.initializeAppCheck(fbApp, {
+          provider: new acMod.ReCaptchaV3Provider(brand().appCheckSiteKey),
+          isTokenAutoRefreshEnabled: true
+        });
+      } catch (e) { /* مش بنوقف الصفحة عشانها */ }
     }
 
     var col = fs.collection(db, 'apps', app.id, 'ratings');
     var rows = [];
+
+    box.innerHTML = '<p class="status wait">بيحمّل التقييمات…</p>';
+    var snap;
     try {
-      var snap = await fs.getDocs(fs.query(col, fs.limit(300)));
-      snap.forEach(function (d) { var v = d.data() || {}; v.uid = d.id; rows.push(v); });
+      snap = await within(fs.getDocs(fs.query(col, fs.limit(300))), 8000);
     } catch (e) {
-      box.innerHTML = '<div class="notice">قراءة التقييمات فشلت: ' + esc(e.code || e.message) + '</div>';
+      box.innerHTML = offlineNotice(reasonOf(e), true);
+      var rb = document.getElementById('rateRetry');
+      if (rb) rb.addEventListener('click', function () { mountRatings(app); });
       return;
     }
+    snap.forEach(function (d) { var v = d.data() || {}; v.uid = d.id; rows.push(v); });
     paint();
 
     function stats() {
@@ -480,7 +481,8 @@
               return '<button type="button" class="star" data-n="' + n + '" aria-label="' + n + ' من 5">★</button>';
             }).join('') +
           '</div>' +
-          '<textarea class="field" id="reviewText" maxlength="300" placeholder="اكتب رأيك في التطبيق (اختياري)"></textarea>' +
+          '<input class="field" id="rateName" maxlength="' + NAME_MAX + '" placeholder="اسمك (اختياري)">' +
+          '<textarea class="field" id="reviewText" maxlength="' + REVIEW_MAX + '" placeholder="اكتب رأيك في التطبيق (اختياري)"></textarea>' +
           '<div class="row"><button class="btn" id="submitRate">قيّم التطبيق</button>' +
           '<span class="status" id="rateStatus"></span></div>' +
         '</div>' +
@@ -498,30 +500,41 @@
 
       document.getElementById('submitRate').addEventListener('click', async function () {
         var st = document.getElementById('rateStatus');
+        var name = (document.getElementById('rateName').value || '').trim().slice(0, NAME_MAX);
+        var review = (document.getElementById('reviewText').value || '').trim().slice(0, REVIEW_MAX);
         if (!picked) { st.textContent = 'اختار عدد النجوم الأول.'; st.className = 'status err'; return; }
+        if (hasLink(review) || hasLink(name)) {
+          st.textContent = 'شيل أي لينك من الكلام، اللينكات مش مسموحة في التقييمات.';
+          st.className = 'status err';
+          return;
+        }
+        var last = 0;
+        try { last = Number(localStorage.getItem('marsa:lastRate') || 0); } catch (e) {}
+        if (last && (Date.now() - last) < 20000) {
+          st.textContent = 'استنى شوية قبل ما تقيّم تاني.';
+          st.className = 'status err';
+          return;
+        }
         st.textContent = 'بيتحفظ…'; st.className = 'status wait';
         try {
+          if (!auth.currentUser) await within(authMod.signInAnonymously(auth), 12000);
           var user = auth.currentUser;
-          if (!user) {
-            var prov = new authMod.GoogleAuthProvider();
-            var res = await authMod.signInWithPopup(auth, prov);
-            user = res.user;
-          }
-          var review = document.getElementById('reviewText').value.trim().slice(0, 300);
-          await fs.setDoc(fs.doc(db, 'apps', app.id, 'ratings', user.uid), {
+          if (!user) throw new Error('unauthenticated');
+          await within(fs.setDoc(fs.doc(db, 'apps', app.id, 'ratings', user.uid), {
             stars: picked,
             review: review,
-            name: user.displayName || '',
+            name: name,
             updatedAt: new Date().toISOString()
-          }, { merge: true });
+          }, { merge: true }), 12000);
+          try { localStorage.setItem('marsa:lastRate', String(Date.now())); } catch (e) {}
           st.textContent = 'اتحفظ تقييمك. شكراً.';
           st.className = 'status ok';
           var mine = rows.filter(function (r) { return r.uid === user.uid; })[0];
-          if (mine) { mine.stars = picked; mine.review = review; }
-          else rows.push({ uid: user.uid, stars: picked, review: review, name: user.displayName || '', updatedAt: new Date().toISOString() });
+          if (mine) { mine.stars = picked; mine.review = review; mine.name = name; mine.updatedAt = new Date().toISOString(); }
+          else rows.push({ uid: user.uid, stars: picked, review: review, name: name, updatedAt: new Date().toISOString() });
           paint();
         } catch (e) {
-          st.textContent = 'ماحصلش الحفظ: ' + (e.code || e.message);
+          st.textContent = 'ماحصلش الحفظ: ' + reasonOf(e);
           st.className = 'status err';
         }
       });
