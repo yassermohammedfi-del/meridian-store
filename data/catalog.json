@@ -8,8 +8,8 @@
       "nameAr": "لودلي",
       "nameEn": "Loadly",
       "slug": "loadly",
-      "taglineAr": "حمّل أي فيديو أو صوت من أي رابط",
-      "descriptionAr": "تطبيق أندرويد بيقرا آخر رابط نسخته، بيسألك تحمّله فيديو ولا صوت، وبيحمّله على طول من غير ما تسأل تاني.",
+      "taglineAr": "آخر رابط نسخته، تحمّله فيديو أو صوت",
+      "descriptionAr": "بيقرا آخر رابط نسخته، وبيقوله بإشعار، وبيحمّله فيديو أو صوت على طول. وجواه مشغل موسيقى ومشغل فيديو.",
       "icon": "loadly-mark-onpage-512.png",
       "iconCard": "loadly-card-512.png",
       "categories": [
@@ -19,10 +19,10 @@
       ],
       "status": "live",
       "order": 1,
-      "currentVersionName": "2.5.1",
-      "currentVersionCode": 46,
-      "sizeBytes": 8242000,
-      "downloadUrl": "https://yassermohammedfi-del.github.io/loadly/Loadly-2.5.1-vc46.apk",
+      "currentVersionName": "2.11.0",
+      "currentVersionCode": 60,
+      "sizeBytes": 8274164,
+      "downloadUrl": "https://yassermohammedfi-del.github.io/loadly/Loadly-2.11.0-vc60.apk",
       "minAndroid": "8"
     },
     {
