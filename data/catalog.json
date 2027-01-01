@@ -19,11 +19,77 @@
       ],
       "status": "live",
       "order": 1,
-      "currentVersionName": "2.13.2",
-      "currentVersionCode": 70,
-      "sizeBytes": 8288216,
-      "downloadUrl": "https://yassermohammedfi-del.github.io/loadly/Loadly-2.13.2-vc70.apk",
-      "minAndroid": "8"
+      "currentVersionName": "2.13.0",
+      "currentVersionCode": 68,
+      "sizeBytes": 8287220,
+      "downloadUrl": "https://yassermohammedfi-del.github.io/loadly/Loadly-2.13.0-vc68.apk",
+      "minAndroid": "8",
+      "screenshots": [
+        {
+          "src": "loadly-shot-1.webp",
+          "w": 720,
+          "h": 1560,
+          "alt": "تنسخ الرابط، يوصلك الإشعار"
+        },
+        {
+          "src": "loadly-shot-2.webp",
+          "w": 720,
+          "h": 1560,
+          "alt": "حمّل وشغّل في نفس التطبيق — تبويب الموسيقى"
+        },
+        {
+          "src": "loadly-shot-3.webp",
+          "w": 720,
+          "h": 1560,
+          "alt": "فيديوهاتك في مكتبة واحدة — تبويب الفيديوهات"
+        },
+        {
+          "src": "loadly-shot-4.webp",
+          "w": 720,
+          "h": 1560,
+          "alt": "شاشة التخزين: انت عارف بيتخزن إيه"
+        }
+      ]
+    },
+    {
+      "id": "lumen",
+      "nameAr": "لومن",
+      "nameEn": "Lumen",
+      "slug": "lumen",
+      "taglineAr": "معرض صور ومحرر وخزنة خاصة",
+      "descriptionAr": "معرض صور بيشتغل من غير إنترنت، فيه محرر بسبع أدوات وخزنة مقفولة برقم سري.",
+      "categories": [
+        "صور"
+      ],
+      "status": "live",
+      "order": 2,
+      "currentVersionName": "1.5",
+      "currentVersionCode": 6,
+      "sizeBytes": 821173,
+      "downloadUrl": "LUMEN-1.5-021ff976.apk",
+      "minAndroid": "8",
+      "icon": "lumen-512.png",
+      "iconCard": "lumen-512.png"
+    },
+    {
+      "id": "lamma",
+      "nameAr": "لمة",
+      "nameEn": "Lamma",
+      "slug": "lamma",
+      "taglineAr": "ألعاب جماعية ليكم كلكم",
+      "descriptionAr": "ألعاب جماعية على موبايل واحد، بتشتغل من غير إنترنت.",
+      "categories": [
+        "ألعاب"
+      ],
+      "status": "live",
+      "order": 3,
+      "currentVersionName": "1.0",
+      "currentVersionCode": 1,
+      "sizeBytes": 250422,
+      "downloadUrl": "lamma-1.0-vc1-5f25a0cc.apk",
+      "minAndroid": "8",
+      "icon": "lamma-512.png",
+      "iconCard": "lamma-512.png"
     }
   ]
 }
