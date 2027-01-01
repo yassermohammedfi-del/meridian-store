@@ -33,7 +33,7 @@
 <script>
   (function () {
     var b = window.BRAND || {};
-    document.getElementById('brandMark').textContent = (b.nameAr || '؟').slice(0, 1);
+    document.getElementById('brandMark').innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="#fff">' +'<rect x="2" y="2" width="8.6" height="8.6" rx="2.4"/>' +'<rect x="13.4" y="2" width="8.6" height="8.6" rx="2.4"/>' +'<rect x="2" y="13.4" width="8.6" height="8.6" rx="2.4"/>' +'<rect x="13.4" y="13.4" width="8.6" height="8.6" rx="2.4"/></svg>';
     document.getElementById('brandName').textContent = b.nameAr || '';
     document.getElementById('brandOwner').textContent = b.ownerAr ? 'تطبيقات ' + b.ownerAr : '';
     document.getElementById('footBrand').textContent = (b.nameAr || '') + ' · ' + (b.ownerAr || '');
