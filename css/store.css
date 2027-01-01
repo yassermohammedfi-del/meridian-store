@@ -61,8 +61,21 @@ a.card:hover{transform:translateY(-2px)}
 .app-head .tag{color:var(--navy-soft);font-weight:600;margin-top:4px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
 .meta-row{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--navy-soft);font-weight:700;margin-top:12px}
-.shots{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
-.shots img{width:190px;border-radius:18px;flex:none;scroll-snap-align:start;box-shadow:var(--shadow);background:var(--blue-soft)}
+.shots-block{margin-inline:-16px}
+.shots-block h2{padding-inline:16px}
+.shots{
+  display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;
+  padding:6px 16px 12px;scroll-snap-type:x mandatory;scroll-padding-inline:16px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.shots::-webkit-scrollbar{display:none}
+.shots img{
+  flex:none;width:86%;height:auto;display:block;border-radius:18px;
+  scroll-snap-align:start;box-shadow:var(--shadow);background:var(--blue-soft);
+}
+.shot-dots{display:flex;justify-content:center;gap:6px;padding-top:2px}
+.shot-dots .dot{width:6px;height:6px;border-radius:999px;background:rgba(11,39,76,.18);transition:width .2s ease,background .2s ease}
+.shot-dots .dot.on{width:16px;background:var(--blue)}
 section.block{margin-top:30px}
 section.block h2{font-size:1.12rem;margin-bottom:10px}
 .desc{color:var(--navy-soft);font-weight:600;max-width:70ch}
