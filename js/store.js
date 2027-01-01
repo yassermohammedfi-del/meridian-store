@@ -219,7 +219,7 @@
         '<button class="chip' + (state.category ? '' : ' on') + '" data-cat="">الكل</button>' +
         chips.map(function (c) {
           return '<button class="chip' + (state.category === c.name ? ' on' : '') + '" data-cat="' + esc(c.name) + '">' +
-            esc(c.name) + ' <span class="dim">' + c.count + '</span></button>';
+            esc(c.name) + (all.length > 1 ? ' <span class="dim">' + c.count + '</span>' : '') + '</button>';
         }).join('') + '</div>'
       : '';
 
