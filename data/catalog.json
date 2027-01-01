@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2027-01-01T02:45:00Z",
+  "note": "لقطة ثابتة مكتوبة بإيد، ومحدَّثة يدوي في data/catalog.json. المرحلة الأولى: مفيش فايربيز ومفيش Action. ملفات الـAPK نفسها في جذر الريبو، وروابط التحميل بتشاور عليها.",
+  "apps": [
+    {
+      "id": "loadly",
+      "slug": "loadly",
+      "nameAr": "Loadly",
+      "nameEn": "Loadly",
+      "taglineAr": "انسخ الرابط، Loadly هيحمّله",
+      "descriptionAr": "تطبيق أندرويد بيقرا آخر رابط نسخته ويسألك تحمّله فيديو ولا صوت، مع مشغل موسيقى ومكتبة فيديوهات. بتدخل بجوجل مرة واحدة، وبعدها كل حاجة تحمّلها بتفضل مربوطة بحسابك.",
+      "icon": "loadly-mark-onpage-512.png",
+      "screenshots": [],
+      "packageName": "com.snag.app",
+      "platform": "android",
+      "minAndroid": "7",
+      "status": "live",
+      "order": 1,
+      "repo": "yassermohammedfi-del/loadly",
+      "pageUrl": "https://yassermohammedfi-del.github.io/loadly/",
+      "currentVersionName": "2.1.2",
+      "currentVersionCode": 36,
+      "sizeBytes": 8231296,
+      "downloadUrl": "Loadly-2.1.2-vc36.apk",
+      "updatedAt": "2027-01-01T02:45:00Z",
+      "releases": [
+        {
+          "tag": "loadly-v2.1.2",
+          "versionName": "2.1.2",
+          "versionCode": 36,
+          "publishedAt": "2027-01-01T02:45:00Z",
+          "assetName": "Loadly-2.1.2-vc36.apk",
+          "sizeBytes": 8231296,
+          "downloadUrl": "Loadly-2.1.2-vc36.apk",
+          "releaseUrl": null,
+          "notesAr": ""
+        }
+      ],
+      "tagPrefix": "loadly",
+      "iconCard": "loadly-card-512.png"
+    },
+    {
+      "id": "lumen",
+      "slug": "lumen",
+      "nameAr": "Lumen",
+      "nameEn": "Lumen",
+      "taglineAr": "",
+      "descriptionAr": "",
+      "icon": "lumen-512.png",
+      "screenshots": [],
+      "packageName": "com.lumen.gallery",
+      "platform": "android",
+      "minAndroid": null,
+      "status": "live",
+      "order": 2,
+      "repo": null,
+      "pageUrl": null,
+      "updatedAt": "2027-01-01T02:45:00Z",
+      "releases": [
+        {
+          "tag": "lumen-v1.5",
+          "versionName": "1.5",
+          "versionCode": 6,
+          "publishedAt": "2027-01-01T02:45:00Z",
+          "assetName": "LUMEN-1.5-021ff976.apk",
+          "sizeBytes": 821173,
+          "downloadUrl": "LUMEN-1.5-021ff976.apk",
+          "releaseUrl": null,
+          "notesAr": ""
+        }
+      ],
+      "iconCard": "lumen-512.png",
+      "currentVersionName": "1.5",
+      "currentVersionCode": 6,
+      "sizeBytes": 821173,
+      "downloadUrl": "LUMEN-1.5-021ff976.apk"
+    },
+    {
+      "id": "lamma",
+      "slug": "lamma",
+      "nameAr": "لمة",
+      "nameEn": "Lamma",
+      "taglineAr": "",
+      "descriptionAr": "",
+      "icon": "lamma-512.png",
+      "screenshots": [],
+      "packageName": "com.lamma.party",
+      "platform": "android",
+      "minAndroid": null,
+      "status": "live",
+      "order": 3,
+      "repo": null,
+      "pageUrl": null,
+      "updatedAt": "2027-01-01T02:45:00Z",
+      "releases": [
+        {
+          "tag": "lamma-v1.0",
+          "versionName": "1.0",
+          "versionCode": 1,
+          "publishedAt": "2027-01-01T02:45:00Z",
+          "assetName": "lamma-1.2-5f25a0cc.apk",
+          "sizeBytes": 250422,
+          "downloadUrl": "lamma-1.2-5f25a0cc.apk",
+          "releaseUrl": null,
+          "notesAr": ""
+        }
+      ],
+      "iconCard": "lamma-512.png",
+      "currentVersionName": "1.0",
+      "currentVersionCode": 1,
+      "sizeBytes": 250422,
+      "downloadUrl": "lamma-1.2-5f25a0cc.apk"
+    }
+  ],
+  "warnings": []
+}
