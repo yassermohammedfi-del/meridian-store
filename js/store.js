@@ -292,10 +292,25 @@
     }
     document.title = (app.nameAr || app.nameEn) + ' — ' + (brand().nameAr || '');
     var canDownload = app.status === 'live' && app.downloadUrl && !app.fileMissing;
-    var shots = (app.screenshots || []).length
-      ? '<section class="block"><h2>صور من التطبيق</h2><div class="shots">' +
-        app.screenshots.map(function (s) { return '<img src="' + esc(s) + '" alt="" loading="lazy">'; }).join('') +
-        '</div></section>'
+    var shotList = (app.screenshots || []).map(function (s) {
+      return typeof s === 'string' ? { src: s } : s;
+    }).filter(function (s) { return s && s.src; });
+    var shots = shotList.length
+      ? '<section class="block shots-block"><h2>صور من التطبيق</h2>' +
+        '<div class="shots" aria-label="صور من التطبيق">' +
+        shotList.map(function (s, i) {
+          return '<img src="' + esc(s.src) + '" alt="' + esc(s.alt || '') + '"' +
+            (s.w && s.h ? ' width="' + esc(s.w) + '" height="' + esc(s.h) + '"' : '') +
+            (i === 0 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"') +
+            ' decoding="async">';
+        }).join('') +
+        '</div>' +
+        (shotList.length > 1
+          ? '<div class="shot-dots">' + shotList.map(function (_, i) {
+              return '<span class="dot' + (i === 0 ? ' on' : '') + '"></span>';
+            }).join('') + '</div>'
+          : '') +
+        '</section>'
       : '';
     var install = app.platform === 'android' && canDownload
       ? '<section class="block"><h2>التثبيت</h2><p class="desc">نزّل الملف، افتحه من الإشعار أو من مجلد التنزيلات، ولو ظهرت رسالة حظر فعّل «السماح من هذا المصدر» وارجع اضغط تثبيت.</p></section>'
@@ -333,7 +348,43 @@
       ((app.releases && app.releases.length) ? '<section class="block"><h2>سجل الإصدارات</h2>' + releaseRows(app) + '</section>' : '') +
       install;
 
+    mountShots(root);
     mountRatings(app);
+  }
+
+  /* ---------- معرض الصور ---------- */
+  function mountShots(root) {
+    var track = root.querySelector('.shots');
+    if (!track) return;
+    var dots = root.querySelector('.shot-dots');
+    var imgs = [].slice.call(track.querySelectorAll('img'));
+    if (!dots || imgs.length < 2) return;
+    var spans = [].slice.call(dots.children);
+    var active = -1;
+    function paint(i) {
+      if (i === active) return;
+      active = i;
+      spans.forEach(function (d, k) { d.className = 'dot' + (k === i ? ' on' : ''); });
+    }
+    function measure() {
+      var box = track.getBoundingClientRect();
+      var mid = box.left + box.width / 2;
+      var best = 0, bestD = Infinity;
+      imgs.forEach(function (im, i) {
+        var r = im.getBoundingClientRect();
+        var d = Math.abs((r.left + r.width / 2) - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      paint(best);
+    }
+    var queued = false;
+    track.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; measure(); });
+    }, { passive: true });
+    window.addEventListener('resize', measure);
+    measure();
   }
 
   /* ---------- التقييمات ---------- */
