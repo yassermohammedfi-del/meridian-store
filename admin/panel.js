@@ -71,6 +71,13 @@ const HTML = `
   </div>
 
   <div class="card">
+    <h2>التقييمات</h2>
+    <p class="hint">ده اللي الناس كتبته على صفحة التطبيق. «امسح» بتشيل التقييم من الموقع على طول — اضغطها مرة، وهتسألك مرة تانية، وبعدها بيتشال.</p>
+    <div id="p_ratingList"><p class="status wait">بيحمّل…</p></div>
+    <p class="status" id="p_ratingStatus"></p>
+  </div>
+
+  <div class="card">
     <h2>الإصدارات</h2>
     <p class="hint">ده اللي الـAction جابه من GitHub Releases. إصدار جديد بيظهر هنا بعد ما تعمله Release على GitHub، مش من اللوحة.</p>
     <div id="p_relList"></div>
@@ -108,13 +115,13 @@ export function mountPanel(backend, opts = {}) {
   const setStatus = (id, text, kind) => { const el = $(id); if (!el) return; el.textContent = text || ''; el.className = 'status' + (kind ? ' ' + kind : ''); };
 
   let me = null, role = null, current = null, currentId = null, cfg = {};
-  let unsubApp = null, unsubNotes = null, unsubCfg = null;
+  let unsubApp = null, unsubNotes = null, unsubCfg = null, unsubRatings = null;
   let snapshot = null, snapshotError = null, noteMap = {};
   const canEdit = () => role === 'owner' || role === 'editor';
 
   const stopAll = () => {
-    [unsubApp, unsubNotes, unsubCfg].forEach(f => { if (f) { try { f(); } catch (e) {} } });
-    unsubApp = unsubNotes = unsubCfg = null;
+    [unsubApp, unsubNotes, unsubCfg, unsubRatings].forEach(f => { if (f) { try { f(); } catch (e) {} } });
+    unsubApp = unsubNotes = unsubCfg = unsubRatings = null;
   };
 
   /* اللقطة المولّدة: نفس الملف اللي الموقع بيرندر منه. اللوحة بتقراه عشان
@@ -203,6 +210,14 @@ export function mountPanel(backend, opts = {}) {
 
     unsubCfg = backend.watchConfig(id, (data) => fillCfg(data),
       (e) => setStatus('cfgStatus', 'قراءة الإعدادات فشلت: ' + (e.code || e.message), 'err'));
+
+    $('ratingList').innerHTML = '<p class="status wait">بيحمّل…</p>';
+    if (backend.watchRatings) {
+      unsubRatings = backend.watchRatings(id, renderRatings,
+        (e) => { $('ratingList').innerHTML = '<p class="status err">قراءة التقييمات فشلت: ' + esc(e.code || e.message) + '</p>'; });
+    } else {
+      $('ratingList').innerHTML = '<p class="status wait">النسخة دي مش بتقرا تقييمات.</p>';
+    }
 
     loadSnapshot().then(renderReleaseBlock);
     loadHistory();
@@ -301,6 +316,55 @@ export function mountPanel(backend, opts = {}) {
       loadHistory();
     } catch (e) { setStatus('noteStatus', 'ماحصلش الحفظ: ' + (e.code || e.message), 'err'); }
   });
+
+  function renderRatings(rows) {
+    const box = $('ratingList');
+    if (!box) return;
+    const list = (rows || []).slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+    const stars = list.map(r => Number(r.stars) || 0).filter(n => n >= 1 && n <= 5);
+    const avg = stars.length ? (stars.reduce((a, b) => a + b, 0) / stars.length) : 0;
+    if (!list.length) {
+      box.innerHTML = '<p class="status wait">مفيش تقييمات لسه.</p>';
+      return;
+    }
+    box.innerHTML =
+      '<p class="hint" style="margin-bottom:10px"><b>' + avg.toFixed(1) + ' من 5</b> · ' + list.length + ' تقييم</p>' +
+      list.map(r => {
+        const uid = esc(r.uid || '');
+        const name = esc(r.name || 'مستخدم');
+        const n = Math.round(Number(r.stars) || 0);
+        return '<div class="review" style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between">' +
+          '<div style="min-width:0">' +
+            '<div style="font-size:.84rem;font-weight:800">' + ('★'.repeat(Math.max(0, Math.min(5, n)))) +
+              '<span style="color:var(--navy-soft);font-weight:600"> · ' + name + ' · ' + esc(dateAr(r.updatedAt)) + '</span></div>' +
+            (r.review ? '<p style="color:var(--navy-soft);font-weight:600;font-size:.9rem;margin-top:2px">' + esc(r.review) + '</p>' : '') +
+          '</div>' +
+          '<button class="btn ghost" type="button" data-uid="' + uid + '" data-step="0"' + (canEdit() ? '' : ' disabled') + '>امسح</button>' +
+        '</div>';
+      }).join('');
+
+    box.querySelectorAll('button[data-uid]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const uid = btn.getAttribute('data-uid');
+        if (btn.getAttribute('data-step') !== '1') {
+          btn.setAttribute('data-step', '1');
+          btn.textContent = 'متأكد؟ امسح';
+          return;
+        }
+        btn.disabled = true;
+        setStatus('ratingStatus', 'بيمسح…', 'wait');
+        try {
+          await backend.deleteRating(currentId, uid);
+          setStatus('ratingStatus', 'اتمسح من الموقع.', 'ok');
+        } catch (e) {
+          btn.disabled = false;
+          btn.setAttribute('data-step', '0');
+          btn.textContent = 'امسح';
+          setStatus('ratingStatus', 'ماحصلش المسح: ' + (e.code || e.message), 'err');
+        }
+      });
+    });
+  }
 
   function renderReleases(rows) {
     if (!rows.length) { $('relList').innerHTML = '<p class="status wait">مفيش إصدارات لسه.</p>'; return; }
