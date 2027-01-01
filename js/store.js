@@ -52,13 +52,18 @@
   /* ---------- التابات والتنقّل ---------- */
   function paintChrome(kind, app) {
     var tabs = [
-      { key: 'home', label: 'التطبيقات', href: 'index.html', icon: ICON.grid },
-      { key: 'app', label: app ? (app.nameAr || app.nameEn) : 'التطبيق', href: app ? appHref(app) : '#', icon: ICON.app }
+      { key: 'home', label: 'التطبيقات', href: 'index.html', icon: ICON.grid }
     ];
+    if (app) {
+      tabs.push({ key: 'app', label: app.nameAr || app.nameEn, href: appHref(app), icon: ICON.app });
+    }
     var bar = document.getElementById('tabbar');
     var nav = document.getElementById('headNav');
+    var showBar = tabs.length > 1;
+    document.body.classList.toggle('no-tabbar', !showBar);
     if (bar) {
-      bar.innerHTML = '<div class="in">' + tabs.map(function (t) {
+      bar.hidden = !showBar;
+      bar.innerHTML = !showBar ? '' : '<div class="in">' + tabs.map(function (t) {
         var on = t.key === kind;
         return '<a class="tab' + (on ? ' on' : '') + '" href="' + t.href + '"' +
           (on ? ' aria-current="page"' : '') + '>' + t.icon +
@@ -86,7 +91,7 @@
   /* ---------- الصفحة الرئيسية: أيقونات وبس ---------- */
   function mountHome(root) {
     var all = visibleApps();
-    paintChrome('home', all[0] || null);
+    paintChrome('home', all.length === 1 ? all[0] : null);
     if (!all.length) {
       root.innerHTML = '<div class="empty">المتجر فاضي دلوقتي، وأول تطبيق بيظهر هنا أول ما ينزل.</div>';
       return;
@@ -101,7 +106,7 @@
       '<div class="drawer">' + all.map(function (app) {
         return '<a class="appicon" href="' + appHref(app) + '">' + appIconHtml(app) +
           '<span class="nm">' + esc(app.nameAr || app.nameEn) + '</span>' +
-          (app.currentVersionName ? '<span class="ver">' + esc(app.currentVersionName) + '</span>' : '') +
+          (app.currentVersionName ? '<span class="ver" dir="ltr">' + esc(app.currentVersionName) + '</span>' : '') +
           '</a>';
       }).join('') + '</div>';
   }
@@ -157,6 +162,7 @@
             '</a>'
           : '<span class="dl is-error" aria-disabled="true"><span class="ico">' + ICON.retry + '</span><span class="lbl">مش متاح</span></span>') +
       '</section>' +
+      (app.buildNoteAr ? '<p class="app-note">' + esc(app.buildNoteAr) + '</p>' : '') +
       shotsHtml(app);
 
     var link = document.getElementById('dl');
