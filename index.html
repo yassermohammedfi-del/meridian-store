@@ -2,10 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FDF5E8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFCF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0B0C" media="(prefers-color-scheme: dark)">
 <title>المتجر</title>
 <meta name="description" content="كل تطبيقاتنا في مكان واحد: صفحة لكل تطبيق، تحميل مباشر، وسجل إصدارات.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237BD73F'/%3E%3Cg fill='%230A1403'%3E%3Crect x='5' y='5' width='6' height='6' rx='1.8'/%3E%3Crect x='13' y='5' width='6' height='6' rx='1.8'/%3E%3Crect x='5' y='13' width='6' height='6' rx='1.8'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1.8'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,16 +16,25 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div class="mark" id="brandMark">؟</div>
-    <div>
-      <div class="t" id="brandName"></div>
-      <div class="s" id="brandOwner"></div>
-    </div>
-    <div class="search">
-      <input id="q" type="search" placeholder="دوّر على تطبيق" autocomplete="off" aria-label="بحث">
-    </div>
+  <header class="site-head">
+    <a class="brand" href="index.html">
+      <span class="mark" id="brandMark" aria-hidden="true"></span>
+      <span>
+        <span class="t" id="brandName"></span>
+        <span class="s" id="brandOwner"></span>
+      </span>
+    </a>
+    <nav class="head-nav" id="headNav" aria-label="تنقّل"></nav>
   </header>
+
+  <div class="searchbar">
+    <label class="field">
+      <span id="searchIcon" aria-hidden="true"></span>
+      <input id="q" type="search" placeholder="دوّر على تطبيق" autocomplete="off" aria-label="بحث في المتجر">
+    </label>
+    <button class="filter-btn" id="filterBtn" type="button" aria-expanded="false" aria-controls="chips" aria-label="فلترة بالتصنيف"></button>
+  </div>
+  <div class="chips" id="chips" hidden></div>
 
   <main id="root"></main>
 
@@ -32,12 +44,18 @@
   </footer>
 </div>
 
+<nav class="tabbar" id="tabbar" aria-label="تنقّل سريع"></nav>
+
 <script src="brand.js"></script>
 <script>
   (function () {
     var b = window.BRAND || {};
     document.title = (b.nameAr || 'المتجر') + ' — ' + (b.taglineAr || '');
-    document.getElementById('brandMark').innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="#fff">' +'<rect x="2" y="2" width="8.6" height="8.6" rx="2.4"/>' +'<rect x="13.4" y="2" width="8.6" height="8.6" rx="2.4"/>' +'<rect x="2" y="13.4" width="8.6" height="8.6" rx="2.4"/>' +'<rect x="13.4" y="13.4" width="8.6" height="8.6" rx="2.4"/></svg>';
+    document.getElementById('brandMark').innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor">' +
+      '<rect x="2.6" y="2.6" width="8.2" height="8.2" rx="2.4"/><rect x="13.2" y="2.6" width="8.2" height="8.2" rx="2.4"/>' +
+      '<rect x="2.6" y="13.2" width="8.2" height="8.2" rx="2.4"/><rect x="13.2" y="13.2" width="8.2" height="8.2" rx="2.4"/></svg>';
+    document.getElementById('searchIcon').innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
+    document.getElementById('filterBtn').innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>';
     document.getElementById('brandName').textContent = b.nameAr || '';
     document.getElementById('brandOwner').textContent = b.ownerAr ? 'تطبيقات ' + b.ownerAr : '';
     document.getElementById('footBrand').textContent = (b.nameAr || '') + ' · ' + (b.ownerAr || '');
