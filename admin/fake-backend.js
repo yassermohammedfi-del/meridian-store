@@ -32,6 +32,12 @@ const seedApps = () => ([
 
 export function fakeBackend({ role = 'owner', email = 'owner@example.com' } = {}) {
   let apps = seedApps();
+  let ratings = {
+    loadly: [
+      { uid: 'u1', stars: 5, name: 'محمود', review: 'أسرع من أي حاجة جربتها في الحكاية دي.', updatedAt: '2027-01-01T10:20:00Z' },
+      { uid: 'u2', stars: 4, name: '', review: 'شغال تمام، بس نفسي في تحميل playlist كاملة.', updatedAt: '2026-12-30T18:02:00Z' }
+    ]
+  };
   /* الملاحظات بس. الإصدارات نفسها بتيجي من اللقطة اللي في data/catalog.json،
      زي ما بتحصل في اللوحة الحقيقية. */
   let notes = {
@@ -83,6 +89,18 @@ export function fakeBackend({ role = 'owner', email = 'owner@example.com' } = {}
     async logChange(field, from, to) {
       history = [{ field, from, to, by: email, at: new Date().toISOString() }].concat(history);
     },
+
+    /* تقييمات تجريبية في الذاكرة، عشان تتفرج على الشكل والمسح من غير فايربيز. */
+    watchRatings(appId, cb) {
+      const rows = ratings[appId] || [];
+      cb(rows.map(r => Object.assign({}, r)));
+      return () => {};
+    },
+
+    async deleteRating(appId, uid) {
+      ratings[appId] = (ratings[appId] || []).filter(r => r.uid !== uid);
+    },
+
     async listHistory() { await wait(); return history.slice(0, 12); }
   };
 }
