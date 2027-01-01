@@ -1,0 +1,66 @@
+/* ===========================================================================
+   بلوك التقييمات — للمشروع اللي التطبيق نفسه بيستخدمه (loadly-4110c).
+   إضافة بحتة: بيتلزق جوّه match /databases/{database}/documents، ومفيش سطر
+   من القواعد الشغّالة بيتغيّر ولا بيتمسح.
+
+   القواعد الشغّالة عندك دلوقتي (اتقريت من الكونسول قبل الكتابة):
+     rules_version = '2';
+     service cloud.firestore {
+       match /databases/{database}/documents {
+         match /config/{doc} {
+           allow read: if true;
+           allow write: if request.auth != null && request.auth.token.email == 'yassermohammedfi@gmail.com';
+         }
+         match /config_history/{doc} {
+           allow read, create, delete: if request.auth != null && request.auth.token.email == 'yassermohammedfi@gmail.com';
+         }
+         match /users/{uid} {
+           allow read, write: if request.auth != null && request.auth.uid == uid;
+         }
+       }
+     }
+
+   ليه البلوك ده مش بيغيّر أي مسار منها:
+   - كل match بيتقيّم لوحده، والسماح من أي match كفاية. إضافة match جديدة
+     بتفتح المسار الجديد بس؛ مش بتقدر تقفل ولا توسّع ولا تغيّر شرط أي match تاني.
+   - المسار الوحيد اللي بيتطابق هنا: /apps/{appId}/ratings/{uid}.
+     - /config/{doc} زي ما هو: قراءة للجميع، كتابة لإيميلك.
+     - /config_history/{doc} زي ما هو: قراءة وإنشاء ومسح لإيميلك.
+     - /users/{uid} زي ما هو: قراءة وكتابة لصاحب الحساب بس. مفيش أي توسيع هنا.
+     - أي مسار تاني لسه مرفوض زي ما كان (مفيش catch-all اتغيّر).
+   - أسماء الدوال بادئتها store عشان متتصادمش مع أي دالة عندك.
+
+   ملاحظة واحدة مقصودة: قراءة التقييمات مفتوحة للجميع، وده مسار جديد مالوش
+   علاقة ببيانات المستخدمين. الكتابة مقصورة على صاحب التقييم نفسه.
+   =========================================================================== */
+
+    /* ---------- تقييمات المتجر ---------- */
+    function storeNoLinks(s) {
+      return !s.matches('(?i).*(https?://|www\\.|[a-z0-9-]+\\.(com|net|org|info|xyz|link|ly|me|io|co|app|shop|site|online|tv|to)).*');
+    }
+    function storeRatingShape(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['stars', 'review', 'name', 'updatedAt'])
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1
+        && request.resource.data.stars <= 5
+        && request.resource.data.review is string
+        && request.resource.data.review.size() <= 300
+        && storeNoLinks(request.resource.data.review)
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 24
+        && storeNoLinks(request.resource.data.name)
+        && request.resource.data.updatedAt is string;
+    }
+    function storeIsAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'yassermohammedfi@gmail.com';
+    }
+
+    match /apps/{appId}/ratings/{uid} {
+      allow read: if true;
+      allow create, update: if storeRatingShape(uid);
+      allow delete: if storeIsAdmin();
+    }
