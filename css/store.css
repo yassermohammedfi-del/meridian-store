@@ -76,3 +76,92 @@ table.rel td.v{font-weight:800}
 footer.foot{margin-top:44px;padding-top:18px;border-top:1px solid rgba(34,48,60,.1);font-size:.78rem;color:var(--navy-soft);font-weight:600;display:flex;gap:14px;flex-wrap:wrap}
 .skel{background:linear-gradient(90deg,#F3EBDD,#FBF6EC,#F3EBDD);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:12px;height:1em}
 @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* =========================================================================
+   البحث والشرائح وصف الحالة الفاضية والتقييمات
+   ========================================================================= */
+header.top .search{margin-inline-start:auto;flex:1 1 220px;max-width:320px}
+header.top .search input{
+  width:100%;font-family:inherit;font-size:.9rem;font-weight:600;color:var(--navy);
+  background:#fff;border:1.5px solid rgba(34,48,60,.12);border-radius:999px;padding:10px 16px;
+}
+header.top .search input::placeholder{color:var(--navy-soft);opacity:.75}
+header.top .search input:focus{outline:2px solid rgba(46,134,200,.35);outline-offset:1px}
+
+/* الحالة الفاضية: تكوين مقصود، مش شبكة فاضية */
+.shelf{padding:6px 0 10px;text-align:center}
+.shelf-illu{display:block;width:min(460px,88%);margin:6px auto 4px}
+.shelf h1{font-size:clamp(1.5rem,4.4vw,2.2rem);font-weight:900;margin-top:10px}
+.shelf .lead{margin-top:10px;color:var(--navy-soft);font-weight:600;font-size:1rem}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-top:6px}
+.chip{
+  flex:none;font-family:inherit;font-size:.84rem;font-weight:800;color:var(--navy);
+  background:var(--cream-2);border:1px solid rgba(34,48,60,.12);border-radius:999px;
+  padding:8px 16px;cursor:pointer;
+}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip .dim{color:inherit;opacity:.65;font-weight:700}
+
+.list-head{display:flex;align-items:baseline;gap:10px;margin:18px 0 6px}
+.list-head h2{font-size:1.12rem}
+.dim{color:var(--navy-soft);font-weight:700;font-size:.8rem}
+.linkbtn{background:none;border:0;font-family:inherit;font-weight:800;color:var(--blue-deep);cursor:pointer;font-size:.85rem;padding:0 4px}
+.row-sec{margin-top:6px}
+.hrow{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.hrow .card{flex:0 0 300px;scroll-snap-align:start}
+
+/* النجوم */
+.stars{position:relative;display:inline-block;line-height:1;font-size:1rem;letter-spacing:1px;white-space:nowrap}
+.stars .stars-bg{color:rgba(34,48,60,.18)}
+.stars .stars-fg{position:absolute;inset-inline-start:0;top:0;overflow:hidden;color:#F2B01E}
+.stars.sm{font-size:.85rem}
+.rate-inline{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:var(--navy)}
+.rate-inline b{font-weight:900}
+.head-rate{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:800}
+
+/* التقييمات */
+.notice{
+  background:var(--cream-2);border:1px solid rgba(34,48,60,.10);border-inline-start:4px solid var(--amber);
+  border-radius:16px;padding:14px 16px;color:var(--navy-soft);font-weight:600;font-size:.9rem;
+}
+.notice b{color:var(--navy)}
+.notice code{background:#fff;border-radius:6px;padding:1px 6px;font-size:.85em;color:var(--navy)}
+.rate-summary{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--cream-2);
+  border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:14px}
+.rate-summary .big{font-size:2.4rem;font-weight:900;line-height:1}
+.rate-summary .dist{flex:1 1 200px;min-width:180px;display:flex;flex-direction:column;gap:4px}
+.dist-row{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;color:var(--navy-soft)}
+.dist-row .n{width:1ch;text-align:center}
+.dist-row .bar{flex:1;height:8px;border-radius:999px;background:rgba(34,48,60,.10);overflow:hidden}
+.dist-row .bar i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.rate-form{background:var(--cream-2);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.pick{display:flex;gap:6px;margin-bottom:10px;direction:ltr;justify-content:flex-start}
+.pick .star{background:none;border:0;font-size:1.7rem;line-height:1;cursor:pointer;color:rgba(34,48,60,.20);padding:0}
+.pick .star.on{color:#F2B01E}
+.field{width:100%;font-family:inherit;font-size:.92rem;color:var(--navy);background:#fff;
+  border:1.5px solid rgba(34,48,60,.14);border-radius:14px;padding:10px 12px}
+textarea.field{min-height:74px;resize:vertical}
+.rate-form .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.status{font-size:.8rem;font-weight:700;min-height:1.2em}
+.status.ok{color:#2C7C50}.status.err{color:var(--red)}.status.wait{color:var(--navy-soft)}
+.reviews{display:flex;flex-direction:column;gap:10px}
+.review{background:var(--cream-2);border-radius:16px;padding:12px 16px;border:1px solid rgba(34,48,60,.07)}
+.review .rhead{display:flex;align-items:center;gap:10px;margin-bottom:4px;font-size:.84rem}
+.review p{color:var(--navy-soft);font-weight:600;font-size:.9rem}
+@media (max-width:560px){
+  header.top{flex-wrap:wrap}
+  header.top .search{order:3;flex:1 1 100%;max-width:none}
+  .hrow .card{flex:0 0 84%}
+}
+
+/* الحالة الفاضية بتقعد في نص الشاشة، والفوتر بيلزق في الآخر */
+body{display:flex;flex-direction:column}
+.wrap{flex:1;display:flex;flex-direction:column}
+main#root{flex:1;display:flex;flex-direction:column}
+.shelf{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 0 40px}
+.shelf-illu{width:min(500px,94%);margin:0 auto 6px}
+.shelf h1{font-size:clamp(1.45rem,4.2vw,2.15rem);font-weight:900;margin-top:6px;max-width:30ch}
+.shelf .lead{margin-top:10px;color:var(--navy-soft);font-weight:600;font-size:1rem;max-width:34ch}
+footer.foot{margin-top:auto}
+header.top .mark{font-size:.92rem;letter-spacing:-.5px}
