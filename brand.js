@@ -21,14 +21,24 @@ window.BRAND = {
      في مستنده (categories)، واللي مش موجود في القايمة دي بيتجاهل. */
   categories: ["أدوات", "صور", "موسيقى", "فيديو", "ألعاب", "إنتاجية", "تعليم", "أخرى"],
 
+  /* بيانات مشروع فايربيز اللي التقييمات بتقرا وتكتب فيه.
+     المصدر الوحيد للقيم دي هو المكان ده: مفيش أي نسخة تانية في أي ملف.
+     تغيير المشروع = تعديل الخانات دي وبس.
+     App Check: مفتاح reCAPTCHA v3 (موقع) — فاضي يعني الحماية مش متفعّلة. */
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyCtmy0dyT7fEY1gzroRXkCD0xgAmN7v1_0",
+    authDomain: "chat-4e19c.firebaseapp.com",
+    projectId: "chat-4e19c",
+    storageBucket: "chat-4e19c.firebasestorage.app",
+    messagingSenderId: "308152358622",
+    appId: "1:308152358622:web:f63ec6a8d60b2dec01d44f"
   },
+  appCheckSiteKey: "",
+
+  /* مين يقدر يدخل اللوحة ويمسح تقييم. ده الاحتياطي لما مفيش مجموعة admins
+     في المشروع (المشروع القديم بتاع التطبيق مش فيه). الإيميل لازم يكون
+     مطابق بالحرف لنفس الإيميل اللي في قواعد فايربيز. */
+  adminEmails: ["yassermohammedfi@gmail.com"],
   /* بتتحول true بعد ما بيانات فايربيز تتملا، عشان الموقع ياخد القيم الحية.
      التقييمات بتشتغل أول ما الخانات تتملا، مش محتاجة liveData. */
   liveData: false
