@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>لوحة المتجر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/store.css">
+<style>
+  .card h2{font-size:1rem;margin-bottom:2px}
+  .card .hint{font-size:.78rem;color:var(--navy-soft);font-weight:600;margin-bottom:12px}
+  .field{width:100%;font-family:inherit;font-size:.95rem;color:var(--navy);background:#fff;
+    border:1.5px solid rgba(34,48,60,.14);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+  textarea.field{min-height:74px;resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row > *{flex:1 1 160px}
+  .status{font-size:.78rem;font-weight:700;min-height:1.2em}
+  .status.ok{color:#2C7C50}.status.err{color:var(--red)}.status.wait{color:var(--navy-soft)}
+  .applist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .applist button{border:1px solid rgba(34,48,60,.14);background:#fff;border-radius:999px;padding:8px 16px;
+    font-family:inherit;font-weight:800;font-size:.85rem;color:var(--navy);cursor:pointer}
+  .applist button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .who{font-size:.78rem;color:var(--navy-soft);font-weight:700}
+  .gate{max-width:460px;margin:8vh auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark" id="mark">؟</div>
+    <div><div class="t" id="brandName"></div><div class="s">لوحة المتجر</div></div>
+    <div style="margin-inline-start:auto" class="who" id="who" hidden><span id="whoEmail"></span></div>
+  </header>
+  <div id="panelMount"></div>
+</div>
+
+<script src="../brand.js"></script>
+<script>
+  (function () {
+    var b = window.BRAND || {};
+    document.getElementById('mark').textContent = (b.nameAr || '؟').slice(0, 1);
+    document.getElementById('brandName').textContent = (b.nameAr || '') + ' · ' + (b.ownerAr || '');
+    window.__panelBooted = false;
+    setTimeout(function () {
+      if (window.__panelBooted) return;
+      var g = document.getElementById('p_gateStatus');
+      if (g) { g.className = 'status err'; g.textContent = 'تعذر تحميل Firebase. اتأكد من الاتصال وحاول تحدّث الصفحة.'; }
+    }, 10000);
+  })();
+</script>
+<script type="module">
+  import { firebaseBackend } from './firebase-backend.js';
+  import { mountPanel } from './panel.js';
+  const b = window.BRAND || {};
+  const cfg = b.firebase || {};
+  window.__panelBooted = true;
+
+  if (!cfg.projectId || !cfg.apiKey) {
+    document.getElementById('panelMount').innerHTML =
+      '<section class="card gate">' +
+      '<h2>اللوحة لسه محتاجة إعداد فايربيز</h2>' +
+      '<p class="hint">افتح <b>brand.js</b> واملا بيانات مشروع فايربيز: Project settings ← Your apps ← Web app. ' +
+      'بعد كده بدّل <b>liveData</b> لـ true وارجع للصفحة دي.</p>' +
+      '<p class="status wait">المفاتيح مش موجودة في الحزمة، وده مقصود: مفيش أي سر بيتسلّم.</p>' +
+      '</section>';
+  } else {
+  mountPanel(firebaseBackend(b.firebase), {
+    onAuth: (state) => {
+      const who = document.getElementById('who');
+      if (state && state.status === 'ok') {
+        document.getElementById('whoEmail').textContent = state.email + ' (' + state.role + ')';
+        who.hidden = false;
+      } else { who.hidden = true; }
+    }
+  });
+  }
+</script>
+</body>
+</html>
