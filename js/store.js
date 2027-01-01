@@ -100,7 +100,9 @@
       '<div class="sec-head"><h2>' + esc(title) + '</h2></div>' +
       '<div class="drawer">' + all.map(function (app) {
         return '<a class="appicon" href="' + appHref(app) + '">' + appIconHtml(app) +
-          '<span class="nm">' + esc(app.nameAr || app.nameEn) + '</span></a>';
+          '<span class="nm">' + esc(app.nameAr || app.nameEn) + '</span>' +
+          (app.currentVersionName ? '<span class="ver">' + esc(app.currentVersionName) + '</span>' : '') +
+          '</a>';
       }).join('') + '</div>';
   }
 
@@ -287,7 +289,10 @@
   /* ---------- الإقلاع ---------- */
   async function boot(kind, slug) {
     var root = document.getElementById('root');
-    if (root) root.innerHTML = '<div class="skel"></div>';
+    if (root) {
+      root.classList.toggle('is-home', kind !== 'app');
+      root.innerHTML = '<div class="skel"></div>';
+    }
     state.apps = sortApps(await readSnapshot());
     if (kind === 'app') { mountApp(root, slug); return; }
     mountHome(root);
