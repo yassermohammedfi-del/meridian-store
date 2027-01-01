@@ -17,11 +17,11 @@
       ],
       "status": "live",
       "order": 1,
-      "currentVersionName": "2.13.4",
-      "currentVersionCode": 72,
-      "sizeBytes": 8289164,
-      "downloadUrl": "https://yassermohammedfi-del.github.io/loadly/Loadly-2.13.4-vc72.apk",
-      "minAndroid": "8",
+      "currentVersionName": "2.14.0",
+      "currentVersionCode": 74,
+      "sizeBytes": 8295104,
+      "downloadUrl": "https://yassermohammedfi-del.github.io/loadly/Loadly-2.14.0-vc74.apk",
+      "minAndroid": "12",
       "screenshots": [
         {
           "src": "loadly-shot-1.webp",
@@ -46,6 +46,54 @@
           "w": 720,
           "h": 1560,
           "alt": "شاشة التخزين: انت عارف بيتخزن إيه"
+        }
+      ]
+    },
+    {
+      "id": "dhikr",
+      "nameAr": "ذكر",
+      "nameEn": "Dhikr",
+      "slug": "dhikr",
+      "taglineAr": "أذكار يومية وتسبيح",
+      "descriptionAr": "نسخة معدّلة من تطبيق Wird بهوية واسم مختلفين، بموجب رخصته. أذكار الصباح والمساء والنوم، عدّاد تسبيح، ووضع للأطفال، وشغل كامل من غير إنترنت.",
+      "icon": "dhikr-icon-512.png",
+      "iconCard": "dhikr-icon-512.png",
+      "categories": [
+        "التطبيقات"
+      ],
+      "status": "live",
+      "order": 2,
+      "currentVersionName": "1.82-dev",
+      "currentVersionCode": 18,
+      "sizeBytes": 7018677,
+      "downloadUrl": "https://yassermohammedfi-del.github.io/meridian-store/dhikr-1.82-vc18-trial.apk",
+      "minAndroid": "8",
+      "packageName": "com.meridian.dhikr.dev",
+      "buildNoteAr": "نسخة تجريبية · مجانية · موقّعة بمفتاح debug",
+      "screenshots": [
+        {
+          "src": "dhikr-shot-1.webp",
+          "w": 720,
+          "h": 1558,
+          "alt": "أذكار الصباح داخل التطبيق"
+        },
+        {
+          "src": "dhikr-shot-2.webp",
+          "w": 720,
+          "h": 1558,
+          "alt": "أذكار النوم داخل التطبيق"
+        },
+        {
+          "src": "dhikr-shot-3.webp",
+          "w": 720,
+          "h": 1558,
+          "alt": "بطاقة ذكر مع العدّاد"
+        },
+        {
+          "src": "dhikr-shot-4.webp",
+          "w": 720,
+          "h": 1558,
+          "alt": "بطاقة ذكر في الصباح"
         }
       ]
     }
