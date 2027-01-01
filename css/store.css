@@ -70,7 +70,7 @@ a.card:hover{transform:translateY(-2px)}
 }
 .shots::-webkit-scrollbar{display:none}
 .shots img{
-  flex:none;width:86%;height:auto;display:block;border-radius:18px;
+  flex:none;width:min(86%,320px);height:auto;display:block;border-radius:18px;
   scroll-snap-align:start;box-shadow:var(--shadow);background:var(--blue-soft);
 }
 .shot-dots{display:flex;justify-content:center;gap:6px;padding-top:2px}
