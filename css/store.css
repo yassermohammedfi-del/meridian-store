@@ -133,6 +133,8 @@ main#root.is-home .sec-head{justify-content:center;margin-bottom:14px}
 .app-top .icon.ph{display:grid;place-items:center;font-weight:900;font-size:1.9rem;color:#0E1410}
 .app-top h1{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:900}
 
+.app-note{margin:-8px 0 18px;padding:9px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font-size:.78rem;font-weight:700;line-height:1.6}
+
 /* ===================== زرار التحميل ===================== */
 .dl{
   position:relative;overflow:hidden;isolation:isolate;
@@ -227,6 +229,7 @@ main#root.is-home .sec-head{justify-content:center;margin-bottom:14px}
 @media (max-width:899px){
   .tabbar{display:block}
   body{padding-bottom:74px}
+  body.no-tabbar{padding-bottom:0}
   .head-nav{display:none}
 }
 @media (min-width:900px){
