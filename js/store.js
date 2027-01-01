@@ -211,8 +211,8 @@
     if (!all.length) { box.innerHTML = ''; return; }
 
     var head = '<div class="list-head"><h2>' +
-      (state.category ? esc(state.category) : (norm(state.query) ? 'نتايج البحث' : 'كل التطبيقات')) +
-      '</h2><span class="dim">' + rows.length + ' تطبيق</span></div>';
+      (state.category ? esc(state.category) : (norm(state.query) ? 'نتايج البحث' : (all.length === 1 ? 'التطبيقات' : 'كل التطبيقات'))) +
+      '</h2><span class="dim">' + (rows.length === 1 ? 'تطبيق واحد' : rows.length + ' تطبيق') + '</span></div>';
 
     var chipRow = chips.length
       ? '<div class="chips">' +
